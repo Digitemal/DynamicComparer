@@ -17,10 +17,10 @@ Local Source Link metadata maps to base commit `0fb41b0455422661340fb1b976ec73b5
 
 ## Hosted CI
 
-**AWAITING AUTHORIZED EXECUTION:** `actionlint` 1.7.12 passes all three workflows. GitHub-hosted Linux/Windows/macOS execution, hosted framework matrix, and committed/tagged Source Link source availability have not been run because no commit or push was authorized.
+**VERIFIED:** [CI run 46810193286](https://github.com/Digitemal/DynamicComparer/actions/runs/46810193286) passed on commit `15141412b23e3cf0828444819b0a8d24cb96fbb7` on `develop`. Linux, Windows, and macOS verify jobs and Linux AOT/trimming job passed. A mapped Source Link source file from that commit was fetched and byte-compared. See `HOSTED-CI-ACCEPTANCE.md` for job artifact digests, corrective runs, configured runtimes, and the log-download limitation.
 
 ## External publishing
 
-**AWAITING OWNER CONFIGURATION AND RELEASE AUTHORIZATION:** no package or release was published. Before the first tag, the owner must configure NuGet Trusted Publishing for `.github/workflows/release.yml`, the `release` GitHub environment and required protection, repository variable `NUGET_USER`, GitHub Packages package permissions/visibility, and registry access. See `docs/publishing/` for exact setup/recovery instructions.
+**AWAITING OWNER CONFIGURATION AND RELEASE AUTHORIZATION:** no package or release was published. Before the first tag, the owner must configure NuGet Trusted Publishing for `.github/workflows/release.yml`, the `release` GitHub environment and required protection, repository variable `NUGET_USER`, GitHub Packages package permissions/visibility, and registry access. See `docs/publishing/` for exact setup/recovery instructions. Anonymous preflight returned NuGet.org 404 and GitHub Packages 401; neither response establishes package ownership or authenticated registry state.
 
-No commit, push, tag, package publication, or GitHub Release was created. `origin` is `git@github.com:Digitemal/DynamicComparer.git`; current branch is `develop` and origin HEAD is `main`.
+Implementation and corrective commits were pushed to `develop`; `origin` is `git@github.com:Digitemal/DynamicComparer.git`, and origin HEAD is `main`. No tag, package publication, or GitHub Release was created.

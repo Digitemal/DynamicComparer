@@ -14,9 +14,14 @@
 - All three samples executed. actionlint 1.7.12 passed all workflows.
 - No runtime third-party package dependencies, public API drift, credentials, commits, pushes, tags, publications, or GitHub releases were introduced.
 
-## External verification still pending
+## Hosted verification completed
 
-- GitHub-hosted CI, Windows/macOS, hosted runner behavior, and Source Link resolution against committed/tagged source: **AWAITING HOSTED CI EXECUTION**.
+- GitHub-hosted CI passed on Ubuntu, Windows, and macOS, and the Linux Native AOT/trimming job passed for implementation commit `15141412b23e3cf0828444819b0a8d24cb96fbb7`; run [46810193286](https://github.com/Digitemal/DynamicComparer/actions/runs/46810193286). See `HOSTED-CI-ACCEPTANCE.md` for the preceding failures and corrections.
+- A `CI=true` package built from that committed revision had valid Source Link/embedded-source metadata. A mapped source file was fetched at that revision and matched byte-for-byte.
+- GitHub Actions artifact/log downloads through anonymous REST returned 403 because repository admin access is required. Hosted job conclusion, matrix completion, artifact names and digests are visible on the public run page; hosted test totals and archived artifact contents were not directly retrieved. This limitation does not change the successful hosted job conclusions.
+
+## External publication still pending
+
 - NuGet Trusted Publishing account policy, protected `release` environment, GitHub Packages access/visibility, registry availability, authenticated recovery, and public GitHub Release: **AWAITING OWNER CONFIGURATION AND RELEASE AUTHORIZATION**.
 
-The current package Source Link metadata maps to repository HEAD `0fb41b0455422661340fb1b976ec73b5ffe78d21`. The implementation is an uncommitted worktree, so remote availability for its current source text has not been claimed. See `ACCEPTANCE-MATRIX.md`, `EXECUTION-RECORD.md`, `RELEASE-READINESS.md`, and `FINAL-HARDENING-REPORT.md`.
+The successful hosted implementation revision is committed and pushed. Subsequent hosted-acceptance documentation is being recorded separately; no package publication or release tag was created. See `ACCEPTANCE-MATRIX.md`, `EXECUTION-RECORD.md`, `RELEASE-READINESS.md`, and `HOSTED-CI-ACCEPTANCE.md`.

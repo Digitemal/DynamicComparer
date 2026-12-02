@@ -1,6 +1,6 @@
 # Final execution record
 
-Commands ran from the repository root on 2026-12-02 unless otherwise stated. Local source is an uncommitted worktree on `develop`; no commit, push, tag, package publication, or GitHub Release was created.
+Local commands ran from the repository root on 2026-12-02. The implementation and hosted fixes were committed to `develop` and pushed to `origin`; no tag, package publication, or GitHub Release was created.
 
 ## Clean Release verification
 
@@ -51,4 +51,8 @@ The EventPipe sample of 50 million typed plus 50 million dynamic composite calls
 
 ## Repository and external status
 
-`origin` remains `git@github.com:Digitemal/DynamicComparer.git`; branch is `develop`. No commits, pushes, tags, remote-setting changes, credentials, registry publications, or releases were made. GitHub-hosted Linux/Windows/macOS CI and committed-source Source Link verification remain **AWAITING HOSTED CI EXECUTION**. NuGet Trusted Publishing, GitHub release environment configuration, registry upload/availability, and GitHub Release remain **AWAITING OWNER CONFIGURATION AND RELEASE AUTHORIZATION**.
+`origin` remains `git@github.com:Digitemal/DynamicComparer.git`; branch is `develop`. The implementation commit was `7e9aac5699f32ac14742698f507ecbecfd2b0057`; hosted fixes followed as `26c3baa297d9edcbaaeea83d7e50267aded2d625`, `742432694b22bf2e6c7ba4e8a6bb1656cca1cf3a`, and `15141412b23e3cf0828444819b0a8d24cb96fbb7`.
+
+The final code acceptance run was [CI run 46810193286](https://github.com/Digitemal/DynamicComparer/actions/runs/46810193286), triggered by push on `develop` at commit `15141412b23e3cf0828444819b0a8d24cb96fbb7`. Result **success**, duration 1m 41s. `verify (ubuntu-latest)`, `verify (windows-latest)`, `verify (macos-latest)`, and `aot` passed. The workflow installs SDK lines 8.0.x and 10.0.x for the matrix; Native AOT and trimming execute on Ubuntu. Windows .NET Framework 4.8 is not configured. Hosted artifact names/digests and committed-source Source Link verification are in `HOSTED-CI-ACCEPTANCE.md`.
+
+GitHub Actions artifact/log download via anonymous REST returned HTTP 403 (`Must have admin rights to Repository`); no authenticated `gh` CLI/API session was available. The public run page exposes its successful conclusion and artifacts' names, sizes, and digests, but the archives and exact hosted test totals were not downloaded. Hosted tests passed on each runner; the exact local total remains 40 passed, 0 failed, 0 skipped. No remote settings, credentials, release tags, package publications, or releases were changed/created. NuGet Trusted Publishing, protected environment configuration, GitHub Packages visibility, registry verification, and release remain **AWAITING OWNER CONFIGURATION AND RELEASE AUTHORIZATION**.
