@@ -25,3 +25,18 @@ The main-run Ubuntu `.nupkg` is 46,939 bytes, SHA-256 `36d319697f8e100585893ca5d
 NuGet.org exact-version lookup returned HTTP 404. GitHub Packages returned package not found to the authenticated organization package API and HTTP 401 from its public NuGet feed before publication. GitHub release lookup for `v0.1.0-alpha.1` returned 404; no tag exists. These are pre-publication findings, not evidence of successful registry publication.
 
 After the owner confirms and configures the items above, re-run release preflight, verify `main`, create the authorized annotated tag `v0.1.0-alpha.1`, and monitor `.github/workflows/release.yml`. See `docs/publishing/RELEASE-PROCEDURE.md` and `RELEASE-RECOVERY.md`.
+
+## Final public-release state (2026-12-02)
+
+**RELEASE COMPLETE.** Protected recovery run [46826451084](https://github.com/Digitemal/DynamicComparer/actions/runs/46826451084) passed `validate`, `nuget`, `github-packages`, and `github-release`. It reused the original validated package from run `46821128603`, did not rebuild, and identity-checked both existing registry payloads before skipping duplicate uploads.
+
+- NuGet.org: https://www.nuget.org/packages/Digitemal.DynamicComparer/0.1.0-alpha.1
+- GitHub Packages: https://github.com/Digitemal/DynamicComparer/pkgs/nuget/Digitemal.DynamicComparer
+- GitHub prerelease: https://github.com/Digitemal/DynamicComparer/releases/tag/v0.1.0-alpha.1
+- Release source: `v0.1.0-alpha.1` → `f19bb1622c6d6ca10f567b97082b3863da882133`.
+- Package SHA-256: `22e5770fe47e45e06ec0e12df6edaa9b279a600aa7a9028b230fb2ccb7646e12`; symbol package SHA-256: `994ab125e584c7da7a5965ad374c3144201ef25bdee1e30f1cd5f3461ac01a89`.
+- Original run logs show NuGet Trusted Publishing exchanged OIDC for a temporary key and accepted package and symbol uploads. Recovery verified public NuGet availability and exact package payload identity. Symbol submission was accepted; independent symbol-server indexing could not be verified (probe returned HTTP 403).
+- Public GitHub Packages page is anonymously accessible and shows the version; authenticated recovery verified the existing payload against the original artifact.
+- Independent NuGet consumers passed on .NET 8.0.34 and .NET 10.0.15 with typed/custom, dynamic nested, and runtime composite examples.
+
+This final status supersedes the historical pre-publication pending notes above.
