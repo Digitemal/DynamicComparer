@@ -39,3 +39,9 @@ Evidence commands are run from the repository root. `FAILED` means the stated ma
 | FUT-08 | IQueryable / EF Core package | Explicitly out of M00–M07 scope; M08 documentation only | NOT APPLICABLE — future milestone |
 | FUT-09 | Source generator package | Explicitly out of M00–M07 scope; M09 documentation only | NOT APPLICABLE — future milestone |
 | FUT-10 | Analyzer package | Explicitly out of M00–M07 scope; M10 documentation only | NOT APPLICABLE — future milestone |
+
+## Authenticated release-resume update (2026-12-02)
+
+This update supersedes the earlier preflight statuses above where authentication was previously unavailable. PR #1 merged at `0cba9bceb0332fa943d31809c2a0394e1a3e474f`; PR CI run 46817867999 and main CI run 46818198144 passed all Linux, Windows, macOS, and AOT jobs. Authenticated TRX reports 40 passed, 0 failed, 0 skipped on each OS. Package/symbol artifact and Source Link checks passed on main.
+
+REL-01 is now **VERIFIED**. REL-02/PUB-01 remain **AWAITING OWNER CONFIGURATION**: authenticated GitHub settings show the `release` environment has no protection rules or deployment branch policy, `NUGET_USER=Digitemal`, and GitHub Packages has no package yet. NuGet Trusted Publishing policy is account-side and not verifiable through the GitHub API. No release tag or publication was attempted. See `RELEASE-READINESS.md`.

@@ -26,3 +26,7 @@
 - Anonymous lookups found no NuGet version or GitHub Release for `0.1.0-alpha.1`; GitHub Packages returned 401, so its authenticated package state remains unknown.
 
 The latest `develop` revision is recorded in `HOSTED-CI-ACCEPTANCE.md`; `main` remains on the repository's initial commit. See `ACCEPTANCE-MATRIX.md`, `EXECUTION-RECORD.md`, `RELEASE-READINESS.md`, and `HOSTED-CI-ACCEPTANCE.md` before resuming.
+
+## Authenticated release-resume update
+
+PR [#1](https://github.com/Digitemal/DynamicComparer/pull/1) merged at `0cba9bceb0332fa943d31809c2a0394e1a3e474f`; main CI [46818198144](https://github.com/Digitemal/DynamicComparer/actions/runs/46818198144) passed Linux, Windows, macOS, and AOT. Authenticated artifacts show 40 passed, 0 failed, 0 skipped per OS and validated package/symbol artifacts. The `release` environment has no protection rules; NuGet Trusted Publishing remains unverified. No tag or publication was attempted. See `RELEASE-READINESS.md` for required owner configuration.
