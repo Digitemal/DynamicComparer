@@ -26,7 +26,18 @@ jobs:
             10.0.x
       - run: dotnet restore DynamicComparer.slnx
       - run: dotnet format DynamicComparer.slnx --verify-no-changes --no-restore
-      - run: dotnet build DynamicComparer.slnx -c Release --no-restore
+      - name: Build solution
+        shell: bash
+        run: |
+          set +e
+          dotnet build DynamicComparer.slnx -c Release --no-restore 2>&1 | tee "$RUNNER_TEMP/dynamiccomparer-build.log"
+          result=${PIPESTATUS[0]}
+          if [[ "$result" -ne 0 ]]; then
+            while IFS= read -r line; do
+              echo "::error::$line"
+            done < <(grep -E '(^|[[:space:]])error([[:space:]:]|$)' "$RUNNER_TEMP/dynamiccomparer-build.log" | tail -n 25)
+          fi
+          exit "$result"
       - run: dotnet test DynamicComparer.slnx -c Release --no-build --no-restore --logger "trx;LogFileName=tests.trx"
       - run: dotnet run --project tools/Digitemal.DynamicComparer.Tools -c Release -- api src/Digitemal.DynamicComparer/bin/Release/net10.0/Digitemal.DynamicComparer.dll docs/api/PUBLIC-API-BASELINE.txt
       - run: dotnet pack src/Digitemal.DynamicComparer/Digitemal.DynamicComparer.csproj -c Release --no-build -o artifacts/packages
