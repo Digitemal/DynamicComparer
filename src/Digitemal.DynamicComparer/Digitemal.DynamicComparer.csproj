@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks Condition="'$(PublishAot)' != 'true' and '$(PublishTrimmed)' != 'true'">netstandard2.0;net8.0;net10.0</TargetFrameworks>
+    <TargetFramework Condition="'$(PublishAot)' == 'true' or '$(PublishTrimmed)' == 'true'">net10.0</TargetFramework>
+    <AssemblyName>Digitemal.DynamicComparer</AssemblyName><RootNamespace>Digitemal.DynamicComparer</RootNamespace>
+    <PackageId>Digitemal.DynamicComparer</PackageId><Version>$(DynamicComparerPackageVersion)</Version>
+    <Authors>Abdullah Sowailem;DIGITEMAL</Authors><Company>DIGITEMAL</Company><Product>DynamicComparer</Product>
+    <Description>A lightweight, composable, high-performance .NET library for strongly typed and dynamic property-based ordering.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression><PackageProjectUrl>https://github.com/Digitemal/DynamicComparer</PackageProjectUrl><RepositoryUrl>https://github.com/Digitemal/DynamicComparer</RepositoryUrl><RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile><PackageTags>comparer;dynamic;ordering;sorting;property;dotnet;csharp;linq</PackageTags>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl><EmbedUntrackedSources>true</EmbedUntrackedSources><IncludeSymbols>true</IncludeSymbols><SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile><IsPackable>true</IsPackable><EnablePackageValidation>true</EnablePackageValidation>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="all"/><None Include="../../README.md" Pack="true" PackagePath="/"/><None Include="../../LICENSE" Pack="true" PackagePath="/"/></ItemGroup>
+</Project>

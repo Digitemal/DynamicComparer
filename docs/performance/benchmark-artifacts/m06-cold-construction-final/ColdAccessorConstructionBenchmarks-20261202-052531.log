@@ -1,0 +1,218 @@
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 1 benchmark(s) in total *****
+// ***** Building 1 exe(s) in Parallel: Start   *****
+// start dotnet  restore /p:UseSharedCompilation=false /p:BuildInParallel=false /m:1 /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="/home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/" /p:OutDir="/home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/bin/Release/net10.0/" /p:OutputPath="/home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/bin/Release/net10.0/" /p:PublishDir="/home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/publish/" in /home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1
+// command took 1.49 sec and exited with 0
+// start dotnet  build -c Release --no-restore /p:UseSharedCompilation=false /p:BuildInParallel=false /m:1 /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="/home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/" /p:OutDir="/home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/bin/Release/net10.0/" /p:OutputPath="/home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/bin/Release/net10.0/" /p:PublishDir="/home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/publish/" --output "/home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/bin/Release/net10.0/" in /home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1
+// command took 8.87 sec and exited with 0
+// ***** Done, took 00:00:10 (10.42 sec)   *****
+// Found 1 benchmarks:
+//   ColdAccessorConstructionBenchmarks.ColdNestedAccessorConstruction: Job-XWYGSD(InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0)
+
+// **************************
+// Benchmark: ColdAccessorConstructionBenchmarks.ColdNestedAccessorConstruction: Job-XWYGSD(InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0)
+// *** Execute ***
+// Launch: 1 / 3
+// Execute: dotnet Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1.dll --anonymousPipes 124 125 --benchmarkName ColdAccessorConstructionBenchmarks.ColdNestedAccessorConstruction --job "InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0" --benchmarkId 0 in /home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.2
+// Runtime=.NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2,AES,BMI1,BMI2,FMA,LZCNT,PCLMUL,POPCNT VectorSize=256
+// Job: Job-XWYGSD(InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0)
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 1250220.00 ns, 1.2502 ms/op
+WorkloadActual   2: 1 op, 734119.00 ns, 734.1190 us/op
+WorkloadActual   3: 1 op, 716130.00 ns, 716.1300 us/op
+WorkloadActual   4: 1 op, 694471.00 ns, 694.4710 us/op
+WorkloadActual   5: 1 op, 718033.00 ns, 718.0330 us/op
+WorkloadActual   6: 1 op, 654909.00 ns, 654.9090 us/op
+WorkloadActual   7: 1 op, 762771.00 ns, 762.7710 us/op
+WorkloadActual   8: 1 op, 696564.00 ns, 696.5640 us/op
+WorkloadActual   9: 1 op, 698839.00 ns, 698.8390 us/op
+WorkloadActual  10: 1 op, 666587.00 ns, 666.5870 us/op
+WorkloadActual  11: 1 op, 702640.00 ns, 702.6400 us/op
+WorkloadActual  12: 1 op, 682858.00 ns, 682.8580 us/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 1250220.00 ns, 1.2502 ms/op
+WorkloadResult   2: 1 op, 734119.00 ns, 734.1190 us/op
+WorkloadResult   3: 1 op, 716130.00 ns, 716.1300 us/op
+WorkloadResult   4: 1 op, 694471.00 ns, 694.4710 us/op
+WorkloadResult   5: 1 op, 718033.00 ns, 718.0330 us/op
+WorkloadResult   6: 1 op, 654909.00 ns, 654.9090 us/op
+WorkloadResult   7: 1 op, 762771.00 ns, 762.7710 us/op
+WorkloadResult   8: 1 op, 696564.00 ns, 696.5640 us/op
+WorkloadResult   9: 1 op, 698839.00 ns, 698.8390 us/op
+WorkloadResult  10: 1 op, 666587.00 ns, 666.5870 us/op
+WorkloadResult  11: 1 op, 702640.00 ns, 702.6400 us/op
+WorkloadResult  12: 1 op, 682858.00 ns, 682.8580 us/op
+// GC:  0 0 0 24656 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 74401 has exited with code 0.
+// Launch: 2 / 3
+// Execute: dotnet Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1.dll --anonymousPipes 124 125 --benchmarkName ColdAccessorConstructionBenchmarks.ColdNestedAccessorConstruction --job "InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0" --benchmarkId 0 in /home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.2
+// Runtime=.NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2,AES,BMI1,BMI2,FMA,LZCNT,PCLMUL,POPCNT VectorSize=256
+// Job: Job-XWYGSD(InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0)
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 1272210.00 ns, 1.2722 ms/op
+WorkloadActual   2: 1 op, 721392.00 ns, 721.3920 us/op
+WorkloadActual   3: 1 op, 705966.00 ns, 705.9660 us/op
+WorkloadActual   4: 1 op, 681002.00 ns, 681.0020 us/op
+WorkloadActual   5: 1 op, 688803.00 ns, 688.8030 us/op
+WorkloadActual   6: 1 op, 771168.00 ns, 771.1680 us/op
+WorkloadActual   7: 1 op, 1150022.00 ns, 1.1500 ms/op
+WorkloadActual   8: 1 op, 716022.00 ns, 716.0220 us/op
+WorkloadActual   9: 1 op, 683153.00 ns, 683.1530 us/op
+WorkloadActual  10: 1 op, 690296.00 ns, 690.2960 us/op
+WorkloadActual  11: 1 op, 687163.00 ns, 687.1630 us/op
+WorkloadActual  12: 1 op, 669861.00 ns, 669.8610 us/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 1272210.00 ns, 1.2722 ms/op
+WorkloadResult   2: 1 op, 721392.00 ns, 721.3920 us/op
+WorkloadResult   3: 1 op, 705966.00 ns, 705.9660 us/op
+WorkloadResult   4: 1 op, 681002.00 ns, 681.0020 us/op
+WorkloadResult   5: 1 op, 688803.00 ns, 688.8030 us/op
+WorkloadResult   6: 1 op, 771168.00 ns, 771.1680 us/op
+WorkloadResult   7: 1 op, 1150022.00 ns, 1.1500 ms/op
+WorkloadResult   8: 1 op, 716022.00 ns, 716.0220 us/op
+WorkloadResult   9: 1 op, 683153.00 ns, 683.1530 us/op
+WorkloadResult  10: 1 op, 690296.00 ns, 690.2960 us/op
+WorkloadResult  11: 1 op, 687163.00 ns, 687.1630 us/op
+WorkloadResult  12: 1 op, 669861.00 ns, 669.8610 us/op
+// GC:  0 0 0 24656 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 74413 has exited with code 0.
+// Launch: 3 / 3
+// Execute: dotnet Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1.dll --anonymousPipes 124 125 --benchmarkName ColdAccessorConstructionBenchmarks.ColdNestedAccessorConstruction --job "InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0" --benchmarkId 0 in /home/ruyahtech/Digitemal/MITRepos/DynamicComparer/benchmarks/Digitemal.DynamicComparer.Benchmarks/bin/Release/net10.0/Digitemal.DynamicComparer.Benchmarks-Job-XWYGSD-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.2
+// Runtime=.NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2,AES,BMI1,BMI2,FMA,LZCNT,PCLMUL,POPCNT VectorSize=256
+// Job: Job-XWYGSD(InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0)
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 1244851.00 ns, 1.2449 ms/op
+WorkloadActual   2: 1 op, 697003.00 ns, 697.0030 us/op
+WorkloadActual   3: 1 op, 678317.00 ns, 678.3170 us/op
+WorkloadActual   4: 1 op, 698868.00 ns, 698.8680 us/op
+WorkloadActual   5: 1 op, 685231.00 ns, 685.2310 us/op
+WorkloadActual   6: 1 op, 672903.00 ns, 672.9030 us/op
+WorkloadActual   7: 1 op, 644723.00 ns, 644.7230 us/op
+WorkloadActual   8: 1 op, 639794.00 ns, 639.7940 us/op
+WorkloadActual   9: 1 op, 624956.00 ns, 624.9560 us/op
+WorkloadActual  10: 1 op, 634987.00 ns, 634.9870 us/op
+WorkloadActual  11: 1 op, 634409.00 ns, 634.4090 us/op
+WorkloadActual  12: 1 op, 634529.00 ns, 634.5290 us/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 1244851.00 ns, 1.2449 ms/op
+WorkloadResult   2: 1 op, 697003.00 ns, 697.0030 us/op
+WorkloadResult   3: 1 op, 678317.00 ns, 678.3170 us/op
+WorkloadResult   4: 1 op, 698868.00 ns, 698.8680 us/op
+WorkloadResult   5: 1 op, 685231.00 ns, 685.2310 us/op
+WorkloadResult   6: 1 op, 672903.00 ns, 672.9030 us/op
+WorkloadResult   7: 1 op, 644723.00 ns, 644.7230 us/op
+WorkloadResult   8: 1 op, 639794.00 ns, 639.7940 us/op
+WorkloadResult   9: 1 op, 624956.00 ns, 624.9560 us/op
+WorkloadResult  10: 1 op, 634987.00 ns, 634.9870 us/op
+WorkloadResult  11: 1 op, 634409.00 ns, 634.4090 us/op
+WorkloadResult  12: 1 op, 634529.00 ns, 634.5290 us/op
+// GC:  0 0 0 24656 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 74423 has exited with code 0.
+
+Mean = 747.383 μs, StdErr = 29.442 μs (3.94%), N = 36, StdDev = 176.653 μs
+Min = 624.956 μs, Q1 = 672.143 μs, Median = 692.384 μs, Q3 = 716.606 μs, Max = 1,272.210 μs
+IQR = 44.463 μs, LowerFence = 605.448 μs, UpperFence = 783.301 μs
+ConfidenceInterval = [641.651 μs; 853.114 μs] (CI 99.9%), Margin = 105.731 μs (14.15% of Mean)
+Skewness = 2.25, Kurtosis = 6.52, MValue = 2.27
+
+// ** Remained 0 (0.0 %) benchmark(s) to run. Estimated finish 2026-12-02 5:25 (0h 0m from now) **
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  BenchmarkDotNet.Artifacts/m06-cold-construction-final/results/ColdAccessorConstructionBenchmarks-report.csv
+  BenchmarkDotNet.Artifacts/m06-cold-construction-final/results/ColdAccessorConstructionBenchmarks-report-github.md
+  BenchmarkDotNet.Artifacts/m06-cold-construction-final/results/ColdAccessorConstructionBenchmarks-report.html
+
+// * Detailed results *
+ColdAccessorConstructionBenchmarks.ColdNestedAccessorConstruction: Job-XWYGSD(InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0)
+Runtime = .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2; GC = Concurrent Workstation
+Mean = 747.383 μs, StdErr = 29.442 μs (3.94%), N = 36, StdDev = 176.653 μs
+Min = 624.956 μs, Q1 = 672.143 μs, Median = 692.384 μs, Q3 = 716.606 μs, Max = 1,272.210 μs
+IQR = 44.463 μs, LowerFence = 605.448 μs, UpperFence = 783.301 μs
+ConfidenceInterval = [641.651 μs; 853.114 μs] (CI 99.9%), Margin = 105.731 μs (14.15% of Mean)
+Skewness = 2.25, Kurtosis = 6.52, MValue = 2.27
+-------------------- Histogram --------------------
+[  554.737 μs ;   632.570 μs) | @
+[  632.570 μs ;   773.007 μs) | @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+[  773.007 μs ;   913.445 μs) | 
+[  913.445 μs ; 1,053.882 μs) | 
+[1,053.882 μs ; 1,140.897 μs) | 
+[1,140.897 μs ; 1,281.335 μs) | @@@@
+---------------------------------------------------
+
+// * Summary *
+
+BenchmarkDotNet v0.15.2, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+Intel Core i7-9850H CPU 2.60GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.115
+  [Host]     : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+  Job-XWYGSD : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+
+InvocationCount=1  IterationCount=12  LaunchCount=3  
+RunStrategy=ColdStart  UnrollFactor=1  WarmupCount=0  
+
+| Method                         | Mean     | Error    | StdDev   | Allocated |
+|------------------------------- |---------:|---------:|---------:|----------:|
+| ColdNestedAccessorConstruction | 747.4 μs | 105.7 μs | 176.7 μs |  24.08 KB |
+
+// * Warnings *
+MinIterationTime
+  ColdAccessorConstructionBenchmarks.ColdNestedAccessorConstruction: InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0 -> The minimum observed iteration time is 624.956μs which is very small. It's recommended to increase it to at least 100ms using more operations.
+
+// * Hints *
+Outliers
+  ColdAccessorConstructionBenchmarks.ColdNestedAccessorConstruction: InvocationCount=1, IterationCount=12, LaunchCount=3, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=0 -> 4 outliers were detected (1.15 ms..1.27 ms)
+
+// * Legends *
+  Mean      : Arithmetic mean of all measurements
+  Error     : Half of 99.9% confidence interval
+  StdDev    : Standard deviation of all measurements
+  Allocated : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  1 μs      : 1 Microsecond (0.000001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:00:00 (0.62 sec), executed benchmarks: 1
+
+Global total time: 00:00:11 (11.14 sec), executed benchmarks: 1
+// * Artifacts cleanup *
+Artifacts cleanup is finished

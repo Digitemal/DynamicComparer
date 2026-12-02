@@ -1,0 +1,13 @@
+using Digitemal.DynamicComparer;
+var people = new[] { new Employee(2, "Zoe", 120), new Employee(1, "Ada", 150), new Employee(3, "Ada", 90) };
+var comparer = DynamicComparer<Employee>.By(x => x.Name).ThenBy(x => x.Id);
+Array.Sort(people, comparer);
+var set = new SortedSet<Employee>(people, comparer);
+var dictionary = new SortedDictionary<Employee, string>(comparer);
+foreach (var person in people) dictionary[person] = person.Name;
+var queue = new PriorityQueue<Employee, int>();
+foreach (var person in people) queue.Enqueue(person, person.Salary);
+var linq = people.OrderBy(x => x, comparer).ToArray();
+Console.WriteLine($"Array.Sort: {string.Join(", ", people.Select(x => x.Name))}");
+Console.WriteLine($"SortedSet: {set.Count}; SortedDictionary: {dictionary.Count}; PriorityQueue next salary: {queue.Dequeue().Salary}; LINQ: {linq.Length}");
+record Employee(int Id, string Name, int Salary);

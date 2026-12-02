@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>SortBenchmarks-20261202-063011</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.2, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+Intel Core i7-9850H CPU 2.60GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.115
+  [Host]    : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+  MediumRun : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+</code></pre>
+<pre><code>Job=MediumRun  InvocationCount=1  IterationCount=15  
+LaunchCount=2  UnrollFactor=1  WarmupCount=10  
+</code></pre>
+
+<table>
+<thead><tr><th>Method      </th><th>Count</th><th>Mean     </th><th>Error  </th><th>StdDev  </th><th>Median   </th><th>Ratio</th><th>RatioSD</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>ComparerCreateSort</td><td>100</td><td>18.76 &mu;s</td><td>2.712 &mu;s</td><td>3.889 &mu;s</td><td>17.90 &mu;s</td><td>1.03</td><td>0.25</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>TypedSort</td><td>100</td><td>55.48 &mu;s</td><td>1.380 &mu;s</td><td>1.889 &mu;s</td><td>55.23 &mu;s</td><td>3.04</td><td>0.40</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>DynamicSort</td><td>100</td><td>66.33 &mu;s</td><td>3.387 &mu;s</td><td>4.748 &mu;s</td><td>63.90 &mu;s</td><td>3.63</td><td>0.53</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>LinqOrderBy</td><td>100</td><td>26.81 &mu;s</td><td>2.385 &mu;s</td><td>3.496 &mu;s</td><td>26.33 &mu;s</td><td>1.47</td><td>0.27</td><td>3672 B</td><td>57.38</td>
+</tr><tr><td>ComparerCreateSort</td><td>1000</td><td>292.46 &mu;s</td><td>33.180 &mu;s</td><td>47.586 &mu;s</td><td>264.44 &mu;s</td><td>1.02</td><td>0.22</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>TypedSort</td><td>1000</td><td>827.84 &mu;s</td><td>32.224 &mu;s</td><td>43.018 &mu;s</td><td>816.87 &mu;s</td><td>2.89</td><td>0.43</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>DynamicSort</td><td>1000</td><td>1,048.11 &mu;s</td><td>30.538 &mu;s</td><td>43.797 &mu;s</td><td>1,049.38 &mu;s</td><td>3.66</td><td>0.53</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>LinqOrderBy</td><td>1000</td><td>274.96 &mu;s</td><td>19.829 &mu;s</td><td>27.797 &mu;s</td><td>278.30 &mu;s</td><td>0.96</td><td>0.16</td><td>32472 B</td><td>507.38</td>
+</tr><tr><td>ComparerCreateSort</td><td>10000</td><td>4,015.81 &mu;s</td><td>58.258 &mu;s</td><td>81.670 &mu;s</td><td>4,048.18 &mu;s</td><td>1.00</td><td>0.03</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>TypedSort</td><td>10000</td><td>4,041.75 &mu;s</td><td>182.180 &mu;s</td><td>267.038 &mu;s</td><td>4,020.37 &mu;s</td><td>1.01</td><td>0.07</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>DynamicSort</td><td>10000</td><td>9,219.69 &mu;s</td><td>1,085.750 &mu;s</td><td>1,591.478 &mu;s</td><td>8,668.11 &mu;s</td><td>2.30</td><td>0.39</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>LinqOrderBy</td><td>10000</td><td>4,128.37 &mu;s</td><td>277.921 &mu;s</td><td>415.979 &mu;s</td><td>4,039.80 &mu;s</td><td>1.03</td><td>0.10</td><td>320472 B</td><td>5,007.38</td>
+</tr><tr><td>ComparerCreateSort</td><td>100000</td><td>41,837.70 &mu;s</td><td>2,396.033 &mu;s</td><td>3,436.319 &mu;s</td><td>41,595.47 &mu;s</td><td>1.01</td><td>0.12</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>TypedSort</td><td>100000</td><td>69,839.11 &mu;s</td><td>6,369.516 &mu;s</td><td>9,336.355 &mu;s</td><td>66,583.52 &mu;s</td><td>1.68</td><td>0.26</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>DynamicSort</td><td>100000</td><td>131,179.81 &mu;s</td><td>1,960.261 &mu;s</td><td>2,748.012 &mu;s</td><td>131,286.15 &mu;s</td><td>3.16</td><td>0.27</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>LinqOrderBy</td><td>100000</td><td>55,294.68 &mu;s</td><td>5,256.115 &mu;s</td><td>7,704.346 &mu;s</td><td>53,366.84 &mu;s</td><td>1.33</td><td>0.21</td><td>3200472 B</td><td>50,007.38</td>
+</tr><tr><td>ComparerCreateSort</td><td>1000000</td><td>615,790.01 &mu;s</td><td>32,206.544 &mu;s</td><td>48,205.243 &mu;s</td><td>605,473.10 &mu;s</td><td>1.01</td><td>0.11</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>TypedSort</td><td>1000000</td><td>907,797.21 &mu;s</td><td>44,324.496 &mu;s</td><td>64,970.277 &mu;s</td><td>888,698.88 &mu;s</td><td>1.48</td><td>0.15</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>DynamicSort</td><td>1000000</td><td>2,015,125.23 &mu;s</td><td>80,108.512 &mu;s</td><td>114,889.244 &mu;s</td><td>1,996,623.05 &mu;s</td><td>3.29</td><td>0.31</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>LinqOrderBy</td><td>1000000</td><td>846,719.06 &mu;s</td><td>22,628.382 &mu;s</td><td>32,452.952 &mu;s</td><td>838,266.12 &mu;s</td><td>1.38</td><td>0.11</td><td>32000472 B</td><td>500,007.38</td>
+</tr></tbody></table>
+</body>
+</html>

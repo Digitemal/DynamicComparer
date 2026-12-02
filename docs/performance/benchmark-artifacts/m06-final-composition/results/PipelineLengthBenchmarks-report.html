@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>PipelineLengthBenchmarks-20261202-062326</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.2, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+Intel Core i7-9850H CPU 2.60GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.115
+  [Host]   : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+</code></pre>
+<pre><code>Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                   </th><th>RuleCount</th><th>Mean      </th><th>Error   </th><th>StdDev  </th><th>Median    </th><th>Gen0</th><th>Gen1</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>CompareEqualKeysThroughAllRules</td><td>1</td><td>5.135 ns</td><td>5.453 ns</td><td>0.2989 ns</td><td>5.220 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>CompareDifferentAtFirstRule</td><td>1</td><td>5.106 ns</td><td>2.290 ns</td><td>0.1255 ns</td><td>5.035 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>TypedConstruction</td><td>1</td><td>42.896 ns</td><td>43.706 ns</td><td>2.3957 ns</td><td>42.504 ns</td><td>0.0306</td><td>-</td><td>192 B</td>
+</tr><tr><td>RuntimeRuleConstruction</td><td>1</td><td>1,299.600 ns</td><td>500.348 ns</td><td>27.4257 ns</td><td>1,308.685 ns</td><td>0.1068</td><td>-</td><td>672 B</td>
+</tr><tr><td>CompareEqualKeysThroughAllRules</td><td>2</td><td>14.703 ns</td><td>4.921 ns</td><td>0.2697 ns</td><td>14.563 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>CompareDifferentAtFirstRule</td><td>2</td><td>5.609 ns</td><td>6.800 ns</td><td>0.3727 ns</td><td>5.494 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>TypedConstruction</td><td>2</td><td>100.786 ns</td><td>7.821 ns</td><td>0.4287 ns</td><td>100.692 ns</td><td>0.0701</td><td>-</td><td>440 B</td>
+</tr><tr><td>RuntimeRuleConstruction</td><td>2</td><td>2,416.470 ns</td><td>1,774.691 ns</td><td>97.2768 ns</td><td>2,378.881 ns</td><td>0.1869</td><td>-</td><td>1184 B</td>
+</tr><tr><td>CompareEqualKeysThroughAllRules</td><td>4</td><td>21.980 ns</td><td>11.333 ns</td><td>0.6212 ns</td><td>21.939 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>CompareDifferentAtFirstRule</td><td>4</td><td>5.141 ns</td><td>1.177 ns</td><td>0.0645 ns</td><td>5.105 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>TypedConstruction</td><td>4</td><td>206.627 ns</td><td>138.397 ns</td><td>7.5860 ns</td><td>210.004 ns</td><td>0.1490</td><td>-</td><td>936 B</td>
+</tr><tr><td>RuntimeRuleConstruction</td><td>4</td><td>4,674.979 ns</td><td>2,274.321 ns</td><td>124.6632 ns</td><td>4,643.052 ns</td><td>0.3510</td><td>-</td><td>2208 B</td>
+</tr><tr><td>CompareEqualKeysThroughAllRules</td><td>10</td><td>43.089 ns</td><td>21.310 ns</td><td>1.1681 ns</td><td>43.469 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>CompareDifferentAtFirstRule</td><td>10</td><td>5.447 ns</td><td>1.155 ns</td><td>0.0633 ns</td><td>5.425 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>TypedConstruction</td><td>10</td><td>523.544 ns</td><td>148.072 ns</td><td>8.1163 ns</td><td>521.727 ns</td><td>0.3862</td><td>0.0010</td><td>2424 B</td>
+</tr><tr><td>RuntimeRuleConstruction</td><td>10</td><td>10,727.297 ns</td><td>4,418.175 ns</td><td>242.1751 ns</td><td>10,796.434 ns</td><td>0.8392</td><td>-</td><td>5280 B</td>
+</tr><tr><td>CompareEqualKeysThroughAllRules</td><td>100</td><td>414.887 ns</td><td>243.053 ns</td><td>13.3225 ns</td><td>408.093 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>CompareDifferentAtFirstRule</td><td>100</td><td>8.747 ns</td><td>81.581 ns</td><td>4.4717 ns</td><td>6.311 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>TypedConstruction</td><td>100</td><td>5,404.075 ns</td><td>2,531.804 ns</td><td>138.7767 ns</td><td>5,467.035 ns</td><td>3.9444</td><td>0.1755</td><td>24744 B</td>
+</tr><tr><td>RuntimeRuleConstruction</td><td>100</td><td>124,939.543 ns</td><td>33,999.046 ns</td><td>1,863.6025 ns</td><td>125,934.475 ns</td><td>8.0566</td><td>0.2441</td><td>51360 B</td>
+</tr><tr><td>CompareEqualKeysThroughAllRules</td><td>1000</td><td>4,946.987 ns</td><td>4,668.038 ns</td><td>255.8709 ns</td><td>4,940.140 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>CompareDifferentAtFirstRule</td><td>1000</td><td>5.700 ns</td><td>7.765 ns</td><td>0.4256 ns</td><td>5.616 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>TypedConstruction</td><td>1000</td><td>66,535.054 ns</td><td>32,370.374 ns</td><td>1,774.3294 ns</td><td>66,456.654 ns</td><td>39.4287</td><td>11.8408</td><td>247944 B</td>
+</tr><tr><td>RuntimeRuleConstruction</td><td>1000</td><td>1,137,929.201 ns</td><td>294,278.866 ns</td><td>16,130.4177 ns</td><td>1,130,137.699 ns</td><td>80.0781</td><td>19.5313</td><td>512160 B</td>
+</tr></tbody></table>
+</body>
+</html>

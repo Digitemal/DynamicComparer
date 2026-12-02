@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>InvocationMatrixBenchmarks-20261202-061111</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.2, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+Intel Core i7-9850H CPU 2.60GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.115
+  [Host]   : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+</code></pre>
+<pre><code>Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3  
+</code></pre>
+
+<table>
+<thead><tr><th>Method            </th><th>Mean</th><th>Error</th><th>StdDev</th><th>Gen0</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>TypedInteger</td><td>6.696 ns</td><td>10.769 ns</td><td>0.5903 ns</td><td>-</td><td>-</td>
+</tr><tr><td>TypedComposite</td><td>7.529 ns</td><td>8.614 ns</td><td>0.4722 ns</td><td>-</td><td>-</td>
+</tr><tr><td>DynamicInteger</td><td>9.940 ns</td><td>2.808 ns</td><td>0.1539 ns</td><td>-</td><td>-</td>
+</tr><tr><td>DynamicNested</td><td>10.038 ns</td><td>2.071 ns</td><td>0.1135 ns</td><td>-</td><td>-</td>
+</tr><tr><td>DynamicComposite</td><td>11.513 ns</td><td>4.779 ns</td><td>0.2619 ns</td><td>-</td><td>-</td>
+</tr><tr><td>NaiveReflectionComposite</td><td>73.180 ns</td><td>20.789 ns</td><td>1.1395 ns</td><td>0.0076</td><td>48 B</td>
+</tr></tbody></table>
+</body>
+</html>

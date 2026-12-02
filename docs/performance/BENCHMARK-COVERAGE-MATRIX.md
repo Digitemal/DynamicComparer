@@ -1,0 +1,20 @@
+# Benchmark coverage matrix
+
+Every listed benchmark was executed serially on the local Linux x64 host. BDN Markdown, CSV, HTML, raw logs, and disassembly output are preserved in `benchmark-artifacts/`. Benchmark source lives in `benchmarks/Digitemal.DynamicComparer.Benchmarks/`; seeded datasets use seed `138583`.
+
+| Requirement | Actual benchmark coverage | Current evidence |
+|---|---|---|
+| Invocation: handwritten, `Comparer.Create`, typed single/composite, dynamic single/nested/composite, repeated reflection | 6-case `InvocationMatrixBenchmarks` ShortRun plus 12-case `ComparisonBenchmarks` ShortRun (also all construction variants) | `m06-final-composite-invocation`, `m06-invocation-final-single-field` |
+| Construction: handwritten, `Comparer.Create`, typed single/composite, warm dynamic single/composite, runtime ordering, cold accessor | Construction methods in `ComparisonBenchmarks`; 1/2/4/10/100/1,000 rule cases; separate ColdStart run | `m06-invocation-final-single-field`, `m06-final-composition`, `m06-cold-construction-final` |
+| Five sort sizes and equivalent two-key algorithms | 100, 1,000, 10,000, 100,000, 1,000,000; `Comparer.Create`, typed pipeline, dynamic path, LINQ; MediumRun with 15 measured iterations and 2 launches | `m06-final-sorting/SortBenchmarks-report-github.md` (20 cases) |
+| Data distributions and algorithm variants | 10,000 rows, random/already sorted/reverse sorted/duplicate-heavy/root-null-containing; handwritten, `Comparer.Create`, typed, dynamic, composite, naive reflection, LINQ | `m06-final-distributions` (35-case ShortRun) |
+| Key types | Decimal, ordinal-ignore-case string, nullable integer, custom comparable struct; typed and dynamic | `m06-final-types-pipelines/KeyTypeBenchmarks` (8-case ShortRun) |
+| Nested property invocation | Warm typed and dynamic nested path and composite path, construction outside measured call | `m06-final-composite-invocation` |
+| Pipeline length, early exit, and construction | 1, 2, 4, 10, 100, 1,000 rules; equal keys force full traversal, separate pair differs on first rule; typed and runtime-rule construction | `m06-final-composition/PipelineLengthBenchmarks` (24 cases) |
+| Cache and concurrency | Warm simple/nested cache hit; shared immutable comparisons; 8 workers for shared comparison and same-path/different-path/different-root construction | `m06-cache-concurrency` (7 cases) |
+| Cache eviction | 129 distinct valid paths against the 128-path capacity, one batch per operation | `m06-cache-eviction` |
+| Cold versus warm accessor creation | ColdStart one operation/iteration after cache reset (3 launches, 12 iterations); warm cached accessor paths measured separately | `m06-cold-construction-final`, `m06-cache-concurrency` |
+| Allocation and GC | MemoryDiagnoser reports plus one focused allocation acceptance test among the 40-test xUnit suite; that test warms each comparer and measures 100,000 iterations in each of ten scenarios: int, decimal, string, comparable struct, nullable, typed composite, dynamic nested/composite/nullable | `AllocationAcceptanceTests`; BDN CSVs above |
+| JIT/disassembly/runtime profile | DisassemblyDiagnoser on single-rule typed invocation/controls plus EventPipe sampled-thread-time trace of 50M typed and 50M dynamic composite comparisons | `m06-invocation-final-single-field/ComparisonBenchmarks-asm.md`; `profiling/comparison-workload.nettrace` and `comparison-workload-topN.txt` |
+
+This is a representative matrix, not a Cartesian product. The full five-size sort MediumRun and the distribution ShortRun were executed separately. LINQ is reported separately because it uses stable key ordering and allocates key/order buffers, unlike in-place comparer sorting. The null-containing distribution exercises root null ordering and gives the same final ID tie-break rules. ShortRun timing errors are broad and descriptive; no strict regression thresholds are applied on this host. BenchmarkDotNet supports Markdown/CSV/HTML exports in this configuration; it does not emit a JSON result report here.
