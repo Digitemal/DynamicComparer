@@ -16,12 +16,13 @@
 
 ## Hosted verification completed
 
-- GitHub-hosted CI passed on Ubuntu, Windows, and macOS, and the Linux Native AOT/trimming job passed for implementation commit `15141412b23e3cf0828444819b0a8d24cb96fbb7`; run [46810193286](https://github.com/Digitemal/DynamicComparer/actions/runs/46810193286). See `HOSTED-CI-ACCEPTANCE.md` for the preceding failures and corrections.
+- GitHub-hosted CI passed on Ubuntu, Windows, and macOS, and the Linux Native AOT/trimming job passed for implementation commit `15141412b23e3cf0828444819b0a8d24cb96fbb7`; run [46810193286](https://github.com/Digitemal/DynamicComparer/actions/runs/46810193286). The later release-workflow pin correction at `40f9730466defb10666da4d87d4a68a11462687e` also passed all jobs in [run 46814518959](https://github.com/Digitemal/DynamicComparer/actions/runs/46814518959).
 - A `CI=true` package built from that committed revision had valid Source Link/embedded-source metadata. A mapped source file was fetched at that revision and matched byte-for-byte.
 - GitHub Actions artifact/log downloads through anonymous REST returned 403 because repository admin access is required. Hosted job conclusion, matrix completion, artifact names and digests are visible on the public run page; hosted test totals and archived artifact contents were not directly retrieved. This limitation does not change the successful hosted job conclusions.
 
-## External publication still pending
+## First-public-release preflight pending
 
-- NuGet Trusted Publishing account policy, protected `release` environment, GitHub Packages access/visibility, registry availability, authenticated recovery, and public GitHub Release: **AWAITING OWNER CONFIGURATION AND RELEASE AUTHORIZATION**.
+- The owner-side NuGet Trusted Publishing policy and username variable, GitHub `release` environment protection, GitHub Packages permissions/visibility, and branch protections could not be inspected because authenticated GitHub API/CLI access is unavailable. `gh` is not installed; anonymous branch-protection REST access returned 401. No PR, merge, tag, package publication, or release was performed. **AWAITING OWNER CONFIGURATION AND AUTHENTICATED REVIEW ACCESS**.
+- Anonymous lookups found no NuGet version or GitHub Release for `0.1.0-alpha.1`; GitHub Packages returned 401, so its authenticated package state remains unknown.
 
-The successful hosted implementation revision is committed and pushed. Subsequent hosted-acceptance documentation is being recorded separately; no package publication or release tag was created. See `ACCEPTANCE-MATRIX.md`, `EXECUTION-RECORD.md`, `RELEASE-READINESS.md`, and `HOSTED-CI-ACCEPTANCE.md`.
+The latest `develop` revision is recorded in `HOSTED-CI-ACCEPTANCE.md`; `main` remains on the repository's initial commit. See `ACCEPTANCE-MATRIX.md`, `EXECUTION-RECORD.md`, `RELEASE-READINESS.md`, and `HOSTED-CI-ACCEPTANCE.md` before resuming.
