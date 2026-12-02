@@ -8,6 +8,10 @@ on:
         description: Existing validated release tag
         required: true
         type: string
+      recovery_run_id:
+        description: Reuse the validated artifact from an earlier release run instead of rebuilding
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -17,6 +21,9 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      actions: read
+      contents: read
     outputs:
       version: ${{ steps.version.outputs.version }}
       prerelease: ${{ steps.version.outputs.prerelease }}
@@ -50,17 +57,64 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet restore DynamicComparer.slnx
-      - run: dotnet test DynamicComparer.slnx -c Release
-      - run: dotnet build DynamicComparer.slnx -c Release --no-restore -p:Version=${{ steps.version.outputs.version }}
-      - run: dotnet run --project tools/Digitemal.DynamicComparer.Tools -c Release -- api src/Digitemal.DynamicComparer/bin/Release/net10.0/Digitemal.DynamicComparer.dll docs/api/PUBLIC-API-BASELINE.txt
-      - run: dotnet pack src/Digitemal.DynamicComparer/Digitemal.DynamicComparer.csproj -c Release --no-build -p:Version=${{ steps.version.outputs.version }} -o artifacts
-      - name: Validate package and checksums
+      - name: Verify recovery source run and artifact
+        if: inputs.recovery_run_id != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_RUN_ID: ${{ inputs.recovery_run_id }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          if [[ ! "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo 'Recovery run ID must contain only decimal digits.' >&2
+            exit 1
+          fi
+          tag_commit="$(git rev-parse "$RELEASE_TAG^{commit}")"
+          run_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
+          jq -e --arg sha "$tag_commit" --arg workflow '.github/workflows/release.yml' \
+            '.head_sha == $sha and .path == $workflow and .event == "push"' <<< "$run_json" >/dev/null
+          jobs_json="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/jobs")"
+          jq -e '.jobs | any(.name == "validate" and .conclusion == "success")' <<< "$jobs_json" >/dev/null
+          artifacts_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts")"
+          jq -e --arg name "release-$RELEASE_VERSION" \
+            '.artifacts | any(.name == $name and .expired == false)' <<< "$artifacts_json" >/dev/null
+      - name: Download original validated release artifact
+        if: inputs.recovery_run_id != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-${{ steps.version.outputs.version }}
+          run-id: ${{ inputs.recovery_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts
+      - name: Test release source
+        if: inputs.recovery_run_id == ''
+        run: dotnet test DynamicComparer.slnx -c Release
+      - name: Build release package
+        if: inputs.recovery_run_id == ''
+        run: |
+          dotnet build DynamicComparer.slnx -c Release --no-restore -p:Version=${{ steps.version.outputs.version }}
+          dotnet run --project tools/Digitemal.DynamicComparer.Tools -c Release -- api src/Digitemal.DynamicComparer/bin/Release/net10.0/Digitemal.DynamicComparer.dll docs/api/PUBLIC-API-BASELINE.txt
+          dotnet pack src/Digitemal.DynamicComparer/Digitemal.DynamicComparer.csproj -c Release --no-build -p:Version=${{ steps.version.outputs.version }} -o artifacts
+      - name: Generate new release artifact metadata
+        if: inputs.recovery_run_id == ''
         shell: bash
         run: |
           dotnet run --project tools/Digitemal.DynamicComparer.Tools -c Release -- package "artifacts/Digitemal.DynamicComparer.${{ steps.version.outputs.version }}.nupkg" Digitemal.DynamicComparer "${{ steps.version.outputs.version }}"
           dotnet run --project tools/Digitemal.DynamicComparer.Tools -c Release -- hash artifacts/*.nupkg artifacts/*.snupkg > artifacts/SHA256SUMS
           dotnet --info > artifacts/build-metadata.txt
           git rev-parse HEAD >> artifacts/build-metadata.txt
+      - name: Verify release artifact checksums
+        run: dotnet run --project tools/Digitemal.DynamicComparer.Tools -c Release -- verify artifacts/SHA256SUMS
+      - name: Validate release package
+        run: dotnet run --project tools/Digitemal.DynamicComparer.Tools -c Release -- package "artifacts/Digitemal.DynamicComparer.${{ steps.version.outputs.version }}.nupkg" Digitemal.DynamicComparer "${{ steps.version.outputs.version }}"
+      - name: Verify artifact source commit
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        shell: bash
+        run: |
+          expected_commit="$(git rev-parse "$RELEASE_TAG^{commit}")"
+          grep -Fx "$expected_commit" artifacts/build-metadata.txt >/dev/null
       - run: dotnet run --project tools/Digitemal.DynamicComparer.Tools -c Release -- release-self-test
       - name: Validate release artifact identity
         env:
@@ -105,13 +159,13 @@ jobs:
         shell: bash
         run: |
           endpoint="https://api.nuget.org/v3/registration5-gz-semver2/digitemal.dynamiccomparer/${VERSION//+/%2B}.json"
-          status="$(curl -sS -o /tmp/nuget-registration.json -w '%{http_code}' "$endpoint")"
+          status="$(curl --compressed -sS -o /tmp/nuget-registration.json -w '%{http_code}' "$endpoint")"
           if [[ "$status" == 404 ]]; then
             echo 'publish=true' >> "$GITHUB_OUTPUT"
           elif [[ "$status" == 200 ]]; then
-            package_url="$(jq -r '.catalogEntry.packageContent // empty' /tmp/nuget-registration.json)"
+            package_url="$(jq -r '.packageContent // ((.catalogEntry | if type == "object" then .packageContent else empty end) // empty)' /tmp/nuget-registration.json)"
             if [[ -z "$package_url" ]]; then echo 'Missing package content URL in NuGet registration.' >&2; exit 1; fi
-            curl -fsSL "$package_url" -o /tmp/existing-nuget-package.nupkg
+            curl --compressed -fsSL "$package_url" -o /tmp/existing-nuget-package.nupkg
             dotnet run --project tools/Digitemal.DynamicComparer.Tools -c Release -- package-payload-check "artifacts/Digitemal.DynamicComparer.$VERSION.nupkg" /tmp/existing-nuget-package.nupkg
             echo 'publish=false' >> "$GITHUB_OUTPUT"
           else
@@ -133,13 +187,12 @@ jobs:
         env:
           VERSION: ${{ needs.validate.outputs.version }}
         run: |
-          encoded_version="${VERSION//+/%2B}"
-          endpoint="https://api.nuget.org/v3/registration5-gz-semver2/digitemal.dynamiccomparer/${encoded_version}.json"
+          endpoint="https://api.nuget.org/v3-flatcontainer/digitemal.dynamiccomparer/index.json"
           for attempt in $(seq 1 24); do
-            if curl -fsS "$endpoint" | jq -e --arg version "$VERSION" '.catalogEntry.id == "Digitemal.DynamicComparer" and .catalogEntry.version == $version' >/dev/null; then exit 0; fi
+            if curl --compressed -fsS "$endpoint" | jq -e --arg version "$VERSION" '.versions | any(. == $version)' >/dev/null; then exit 0; fi
             sleep 10
           done
-          echo 'NuGet.org upload was accepted but registry availability was not verified.' >&2
+          echo 'NuGet.org package upload was accepted but flat-container availability was not verified.' >&2
           exit 1
   github-packages:
     needs: validate
