@@ -45,3 +45,17 @@ Evidence commands are run from the repository root. `FAILED` means the stated ma
 This update supersedes the earlier preflight statuses above where authentication was previously unavailable. PR #1 merged at `0cba9bceb0332fa943d31809c2a0394e1a3e474f`; PR CI run 46817867999 and main CI run 46818198144 passed all Linux, Windows, macOS, and AOT jobs. Authenticated TRX reports 40 passed, 0 failed, 0 skipped on each OS. Package/symbol artifact and Source Link checks passed on main.
 
 REL-01 is now **VERIFIED**. REL-02/PUB-01 remain **AWAITING OWNER CONFIGURATION**: authenticated GitHub settings show the `release` environment has no protection rules or deployment branch policy, `NUGET_USER=Digitemal`, and GitHub Packages has no package yet. NuGet Trusted Publishing policy is account-side and not verifiable through the GitHub API. No release tag or publication was attempted. See `RELEASE-READINESS.md`.
+
+## Final public-release acceptance (2026-12-02)
+
+This is the authoritative final release state and supersedes the earlier preflight rows/notes above.
+
+| Requirement | Evidence | Result |
+|---|---|---|
+| PUB-01 | Original release run [46821128603](https://github.com/Digitemal/DynamicComparer/actions/runs/46821128603): NuGet OIDC exchange succeeded and NuGet accepted the `.nupkg` and `.snupkg`; recovery run [46826451084](https://github.com/Digitemal/DynamicComparer/actions/runs/46826451084) verified existing NuGet payload identity and flat-container availability | VERIFIED |
+| PUB-02 | Recovery run authenticated to GitHub Packages, compared the existing package payload to the original artifact and verified version availability; unauthenticated package page lists the version | VERIFIED |
+| PUB-03 | Recovery downloaded original artifact from `46821128603`; checksums, package metadata, tag/source identity, and both registry payload comparisons passed before duplicate uploads were skipped | VERIFIED |
+| REL-02 | Recovery run's `github-release` job created the prerelease and uploaded original `.nupkg`, `.snupkg`, `SHA256SUMS`, and build metadata | VERIFIED |
+| CONS-01 | Isolated package consumers restored exact NuGet.org version `0.1.0-alpha.1`; typed custom-comparer, dynamic nested, and runtime composite examples built and ran on .NET 8.0.34 and .NET 10.0.15 | VERIFIED |
+| SYM-01 | NuGet accepted symbol upload in the original run; all three portable PDBs and checksums validated in recovery. Independent symbol-server download returned HTTP 403, so indexing/retrieval is not independently verified | Upload VERIFIED; remote retrieval not verified |
+| SRC-01 | Release package maps Source Link to commit `f19bb1622c6d6ca10f567b97082b3863da882133`; mapped source file availability and SHA match verified | VERIFIED |

@@ -1,5 +1,18 @@
 # Completion state
 
+## First public release completed (2026-12-02)
+
+**M00–M07 implementation: COMPLETE.** **Hosted CI acceptance: COMPLETE.** **First public release: COMPLETE.** Release workflow recovery run [46826451084](https://github.com/Digitemal/DynamicComparer/actions/runs/46826451084) completed successfully for all four jobs: `validate`, `nuget`, `github-packages`, and `github-release`. The release source remains tag `v0.1.0-alpha.1` at commit `f19bb1622c6d6ca10f567b97082b3863da882133`.
+
+- NuGet.org: [Digitemal.DynamicComparer 0.1.0-alpha.1](https://www.nuget.org/packages/Digitemal.DynamicComparer/0.1.0-alpha.1). Original run [46821128603](https://github.com/Digitemal/DynamicComparer/actions/runs/46821128603) logs confirm NuGet Trusted Publishing OIDC exchange and successful `.nupkg` and `.snupkg` uploads. Recovery compared the registry package payload to the original release artifact, ignoring only registry-added signature entries, and verified flat-container availability.
+- GitHub Packages: [package page](https://github.com/Digitemal/DynamicComparer/pkgs/nuget/Digitemal.DynamicComparer). The anonymous package page responds and lists `0.1.0-alpha.1`; recovery authenticated to the package registry, compared payload identity, and verified version availability.
+- GitHub prerelease: [v0.1.0-alpha.1](https://github.com/Digitemal/DynamicComparer/releases/tag/v0.1.0-alpha.1). It is marked prerelease and includes the `.nupkg`, `.snupkg`, `SHA256SUMS`, and build metadata.
+- The recovered package is the original validated artifact from run `46821128603`, not a rebuild. Package SHA-256: `22e5770fe47e45e06ec0e12df6edaa9b279a600aa7a9028b230fb2ccb7646e12`; symbol package SHA-256: `994ab125e584c7da7a5965ad374c3144201ef25bdee1e30f1cd5f3461ac01a89`. Release attachments match these original artifact hashes; the checksum manifest hash is `a264d1f493a44a83f027ceeb10094b685586b87b62e218e36a4eab8b98a9f7f0`.
+- The package validator passed identity, framework assets, documentation, dependency, Source Link, and embedded-source checks. Its Source Link mapping identifies the repository and commit above; the mapped `DynamicComparer.cs` was fetched from that tagged revision and matched the repository blob SHA-256 `390d1c89dca0d60a67f8258f85482c95af54d3c5e209562d4e94034ef454ac3b`.
+- Isolated public NuGet.org consumers installed exactly `0.1.0-alpha.1` and built/executed typed custom-comparer ordering, dynamic nested paths, and runtime composite rules on .NET 8.0.34 and .NET 10.0.15. Both executions passed. The SDK was 10.0.115; .NET 8 runtime was installed into a temporary `/tmp` directory for this check.
+- NuGet accepted the original symbol package upload, and the recovery workflow verified the `.snupkg` checksum and its three portable PDBs with Source Link and embedded source. Independent symbol-server retrieval/indexing was not verified: the symbol download endpoint returned HTTP 403 in this environment.
+- The successful recovery run skipped duplicate uploads only after registry payload comparisons succeeded. Its release job uploaded the original package artifacts and created the prerelease. No package rebuild, tag move, or version change occurred.
+
 **M00–M07 local implementation acceptance: COMPLETE.** **Local release readiness: READY.** The full M06 benchmark matrix ran, the measured quadratic `ThenBy` construction path was replaced with immutable O(1)-append nodes and iterative cached flattening, all applicable correctness/runtime/package checks passed, and final artifacts were regenerated.
 
 ## Verified locally
