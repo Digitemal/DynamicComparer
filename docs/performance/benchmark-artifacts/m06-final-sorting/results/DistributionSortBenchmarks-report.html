@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DistributionSortBenchmarks-20261202-062948</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.2, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+Intel Core i7-9850H CPU 2.60GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.115
+  [Host]    : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+  MediumRun : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+</code></pre>
+<pre><code>Job=MediumRun  InvocationCount=1  IterationCount=15  
+LaunchCount=2  UnrollFactor=1  WarmupCount=10  
+</code></pre>
+
+<table>
+<thead><tr><th>Method      </th><th>Count</th><th>Distribution</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Median</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>ComparerCreateSort</td><td>10000</td><td>Random</td><td>3.195 ms</td><td>0.0692 ms</td><td>0.0924 ms</td><td>3.192 ms</td><td>64 B</td>
+</tr><tr><td>TypedSort</td><td>10000</td><td>Random</td><td>3.562 ms</td><td>0.6536 ms</td><td>0.9374 ms</td><td>3.516 ms</td><td>64 B</td>
+</tr><tr><td>DynamicSort</td><td>10000</td><td>Random</td><td>12.508 ms</td><td>4.8957 ms</td><td>7.1761 ms</td><td>9.223 ms</td><td>64 B</td>
+</tr><tr><td>LinqOrderBy</td><td>10000</td><td>Random</td><td>2.902 ms</td><td>0.0696 ms</td><td>0.0976 ms</td><td>2.888 ms</td><td>360472 B</td>
+</tr><tr><td>ComparerCreateSort</td><td>10000</td><td>Sorted</td><td>1.316 ms</td><td>0.0377 ms</td><td>0.0529 ms</td><td>1.309 ms</td><td>64 B</td>
+</tr><tr><td>TypedSort</td><td>10000</td><td>Sorted</td><td>6.034 ms</td><td>0.2284 ms</td><td>0.3126 ms</td><td>5.985 ms</td><td>64 B</td>
+</tr><tr><td>DynamicSort</td><td>10000</td><td>Sorted</td><td>7.008 ms</td><td>0.8242 ms</td><td>1.1282 ms</td><td>6.695 ms</td><td>64 B</td>
+</tr><tr><td>LinqOrderBy</td><td>10000</td><td>Sorted</td><td>1.499 ms</td><td>0.0361 ms</td><td>0.0541 ms</td><td>1.490 ms</td><td>360472 B</td>
+</tr><tr><td>ComparerCreateSort</td><td>10000</td><td>ReverseSorted</td><td>2.334 ms</td><td>0.0501 ms</td><td>0.0719 ms</td><td>2.355 ms</td><td>64 B</td>
+</tr><tr><td>TypedSort</td><td>10000</td><td>ReverseSorted</td><td>4.764 ms</td><td>1.4431 ms</td><td>2.0231 ms</td><td>4.272 ms</td><td>64 B</td>
+</tr><tr><td>DynamicSort</td><td>10000</td><td>ReverseSorted</td><td>3.061 ms</td><td>0.7099 ms</td><td>1.0182 ms</td><td>2.449 ms</td><td>64 B</td>
+</tr><tr><td>LinqOrderBy</td><td>10000</td><td>ReverseSorted</td><td>2.445 ms</td><td>0.2057 ms</td><td>0.2815 ms</td><td>2.335 ms</td><td>360472 B</td>
+</tr><tr><td>ComparerCreateSort</td><td>10000</td><td>DuplicateHeavy</td><td>4.693 ms</td><td>0.1142 ms</td><td>0.1524 ms</td><td>4.622 ms</td><td>64 B</td>
+</tr><tr><td>TypedSort</td><td>10000</td><td>DuplicateHeavy</td><td>4.800 ms</td><td>0.4834 ms</td><td>0.6932 ms</td><td>4.522 ms</td><td>64 B</td>
+</tr><tr><td>DynamicSort</td><td>10000</td><td>DuplicateHeavy</td><td>14.691 ms</td><td>1.9804 ms</td><td>2.7763 ms</td><td>13.448 ms</td><td>64 B</td>
+</tr><tr><td>LinqOrderBy</td><td>10000</td><td>DuplicateHeavy</td><td>4.785 ms</td><td>0.1191 ms</td><td>0.1670 ms</td><td>4.774 ms</td><td>360472 B</td>
+</tr><tr><td>ComparerCreateSort</td><td>10000</td><td>NullContaining</td><td>2.608 ms</td><td>0.0400 ms</td><td>0.0560 ms</td><td>2.621 ms</td><td>64 B</td>
+</tr><tr><td>TypedSort</td><td>10000</td><td>NullContaining</td><td>4.906 ms</td><td>1.9415 ms</td><td>2.6576 ms</td><td>2.973 ms</td><td>64 B</td>
+</tr><tr><td>DynamicSort</td><td>10000</td><td>NullContaining</td><td>9.558 ms</td><td>6.1938 ms</td><td>9.0788 ms</td><td>4.704 ms</td><td>64 B</td>
+</tr><tr><td>LinqOrderBy</td><td>10000</td><td>NullContaining</td><td>2.904 ms</td><td>0.1153 ms</td><td>0.1617 ms</td><td>2.878 ms</td><td>360472 B</td>
+</tr></tbody></table>
+</body>
+</html>

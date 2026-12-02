@@ -1,0 +1,41 @@
+Digitemal.DynamicComparer.ComparerExtensions :: Method System.Collections.Generic.IComparer`1[T] Reverse[T](System.Collections.Generic.IComparer`1[T])
+Digitemal.DynamicComparer.ComparerExtensions :: Method System.Collections.Generic.IComparer`1[T] ThenByDescending[T,TKey](System.Collections.Generic.IComparer`1[T], System.Func`2[T,TKey], System.Collections.Generic.IComparer`1[TKey])
+Digitemal.DynamicComparer.ComparerExtensions :: Method System.Collections.Generic.IComparer`1[T] ThenByDescending[T](System.Collections.Generic.IComparer`1[T], System.String, Digitemal.DynamicComparer.NullOrdering)
+Digitemal.DynamicComparer.ComparerExtensions :: Method System.Collections.Generic.IComparer`1[T] ThenBy[T,TKey](System.Collections.Generic.IComparer`1[T], System.Func`2[T,TKey], System.Collections.Generic.IComparer`1[TKey])
+Digitemal.DynamicComparer.ComparerExtensions :: Method System.Collections.Generic.IComparer`1[T] ThenBy[T](System.Collections.Generic.IComparer`1[T], System.String, Digitemal.DynamicComparer.NullOrdering)
+Digitemal.DynamicComparer.ComparerExtensions :: Method System.Collections.Generic.IComparer`1[T] Then[T](System.Collections.Generic.IComparer`1[T], System.Collections.Generic.IComparer`1[T])
+Digitemal.DynamicComparer.DynamicComparer :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] ByDescending[T,TKey](System.Func`2[T,TKey], System.Collections.Generic.IComparer`1[TKey])
+Digitemal.DynamicComparer.DynamicComparer :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] By[T,TKey](System.Func`2[T,TKey], System.Collections.Generic.IComparer`1[TKey])
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] By(System.String, Digitemal.DynamicComparer.NullOrdering)
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] ByDescending(System.String, Digitemal.DynamicComparer.NullOrdering)
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] ByDescending[TKey](System.Func`2[T,TKey], System.Collections.Generic.IComparer`1[TKey])
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] By[TKey](System.Func`2[T,TKey], System.Collections.Generic.IComparer`1[TKey])
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] By[TKey](System.String, System.Collections.Generic.IComparer`1[TKey], Digitemal.DynamicComparer.NullOrdering)
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] From(System.Collections.Generic.IEnumerable`1[Digitemal.DynamicComparer.OrderingRule])
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] Reverse()
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] ThenBy(System.String, Digitemal.DynamicComparer.NullOrdering)
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] ThenByDescending(System.String, Digitemal.DynamicComparer.NullOrdering)
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] ThenByDescending[TKey](System.Func`2[T,TKey], System.Collections.Generic.IComparer`1[TKey])
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] ThenBy[TKey](System.Func`2[T,TKey], System.Collections.Generic.IComparer`1[TKey])
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Digitemal.DynamicComparer.DynamicComparer`1[T] ThenBy[TKey](System.String, System.Collections.Generic.IComparer`1[TKey], Digitemal.DynamicComparer.NullOrdering)
+Digitemal.DynamicComparer.DynamicComparer`1 :: Method Int32 Compare(T, T)
+Digitemal.DynamicComparer.NullOrdering :: Field Digitemal.DynamicComparer.NullOrdering Default
+Digitemal.DynamicComparer.NullOrdering :: Field Digitemal.DynamicComparer.NullOrdering First
+Digitemal.DynamicComparer.NullOrdering :: Field Digitemal.DynamicComparer.NullOrdering Last
+Digitemal.DynamicComparer.NullOrdering :: Field Int32 value__
+Digitemal.DynamicComparer.OrderingRule :: Constructor Void .ctor(System.String, Digitemal.DynamicComparer.SortDirection, Digitemal.DynamicComparer.NullOrdering)
+Digitemal.DynamicComparer.OrderingRule :: Method Digitemal.DynamicComparer.NullOrdering get_NullOrdering()
+Digitemal.DynamicComparer.OrderingRule :: Method Digitemal.DynamicComparer.SortDirection get_Direction()
+Digitemal.DynamicComparer.OrderingRule :: Method System.String get_PropertyPath()
+Digitemal.DynamicComparer.OrderingRule :: Property Digitemal.DynamicComparer.NullOrdering NullOrdering
+Digitemal.DynamicComparer.OrderingRule :: Property Digitemal.DynamicComparer.SortDirection Direction
+Digitemal.DynamicComparer.OrderingRule :: Property System.String PropertyPath
+Digitemal.DynamicComparer.SortDirection :: Field Digitemal.DynamicComparer.SortDirection Ascending
+Digitemal.DynamicComparer.SortDirection :: Field Digitemal.DynamicComparer.SortDirection Descending
+Digitemal.DynamicComparer.SortDirection :: Field Int32 value__
+type Digitemal.DynamicComparer.ComparerExtensions
+type Digitemal.DynamicComparer.DynamicComparer
+type Digitemal.DynamicComparer.DynamicComparer`1
+type Digitemal.DynamicComparer.NullOrdering
+type Digitemal.DynamicComparer.OrderingRule
+type Digitemal.DynamicComparer.SortDirection

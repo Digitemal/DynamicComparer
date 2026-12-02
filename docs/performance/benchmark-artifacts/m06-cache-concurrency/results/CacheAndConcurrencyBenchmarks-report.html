@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>CacheAndConcurrencyBenchmarks-20261202-064419</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.2, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+Intel Core i7-9850H CPU 2.60GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.115
+  [Host]   : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+</code></pre>
+<pre><code>Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                       </th><th>Mean  </th><th>Error</th><th>StdDev</th><th>Gen0</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>WarmCacheHit</td><td>1,226.76 ns</td><td>373.39 ns</td><td>20.467 ns</td><td>0.0763</td><td>488 B</td>
+</tr><tr><td>WarmNestedCacheHit</td><td>1,475.69 ns</td><td>7,763.16 ns</td><td>425.525 ns</td><td>0.0763</td><td>488 B</td>
+</tr><tr><td>SharedComparerInvocation</td><td>11.68 ns</td><td>23.32 ns</td><td>1.278 ns</td><td>-</td><td>-</td>
+</tr><tr><td>ConcurrentSharedComparison</td><td>8,165.15 ns</td><td>2,031.00 ns</td><td>111.326 ns</td><td>0.4425</td><td>2799 B</td>
+</tr><tr><td>ConcurrentSamePathConstruction</td><td>11,464.27 ns</td><td>4,087.00 ns</td><td>224.023 ns</td><td>1.0681</td><td>6752 B</td>
+</tr><tr><td>ConcurrentDifferentPathConstruction</td><td>11,510.10 ns</td><td>2,620.62 ns</td><td>143.645 ns</td><td>1.0681</td><td>6743 B</td>
+</tr><tr><td>ConcurrentDifferentRootConstruction</td><td>11,204.78 ns</td><td>2,435.22 ns</td><td>133.483 ns</td><td>1.0681</td><td>6739 B</td>
+</tr></tbody></table>
+</body>
+</html>

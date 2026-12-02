@@ -1,0 +1,12 @@
+<Solution>
+  <Project Path="src/Digitemal.DynamicComparer/Digitemal.DynamicComparer.csproj" />
+  <Project Path="tests/Digitemal.DynamicComparer.Tests/Digitemal.DynamicComparer.Tests.csproj" />
+  <Project Path="tests/Digitemal.DynamicComparer.Api.Tests/Digitemal.DynamicComparer.Api.Tests.csproj" />
+  <Project Path="tests/Digitemal.DynamicComparer.Compatibility.Tests/Digitemal.DynamicComparer.Compatibility.Tests.csproj" />
+  <Project Path="tests/Digitemal.DynamicComparer.Concurrency.Tests/Digitemal.DynamicComparer.Concurrency.Tests.csproj" />
+  <Project Path="tests/Digitemal.DynamicComparer.Package.Tests/Digitemal.DynamicComparer.Package.Tests.csproj" />
+  <Project Path="benchmarks/Digitemal.DynamicComparer.Benchmarks/Digitemal.DynamicComparer.Benchmarks.csproj" />
+  <Project Path="samples/DynamicComparer.Console/DynamicComparer.Console.csproj" />
+  <Project Path="samples/DynamicComparer.Collections/DynamicComparer.Collections.csproj" />
+  <Project Path="samples/DynamicComparer.RuntimeOrdering/DynamicComparer.RuntimeOrdering.csproj" />
+</Solution>

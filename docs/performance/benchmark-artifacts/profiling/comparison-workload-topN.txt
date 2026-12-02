@@ -1,0 +1,21 @@
+Top 20 Functions (Exclusive)                                                  Inclusive           Exclusive           
+1.  Tools!ComparisonProfileWorkload.RunDynamic()                              49.9%               49.85%              
+2.  Tools!ComparisonProfileWorkload.RunTyped()                                46.92%              45.54%              
+3.  <.cctor>b__8_1(class ProfileItem)                                         0.87%               0.87%               
+4.  <.cctor>b__8_2(class ProfileItem)                                         0.52%               0.52%               
+5.  .ctor(class System.String)                                                0.21%               0.21%               
+6.  Utf8Utility.TranscodeToUtf16(unsigned int8*,int32,wchar*,int32,unsigne    0.16%               0.16%               
+7.  VariableBinder.VisitLambda(class System.Linq.Expressions.Expression`1<    0.32%               0.16%               
+8.  .cctor()                                                                  2.22%               0.16%               
+9.  GenericsHelpers.ClassWithSlotAndModule(int,value class GenericHandleAr    0.11%               0.11%               
+10. .cctor()                                                                  0.1%                0.1%                
+11. .cctor()                                                                  0.1%                0.1%                
+12. LambdaCompiler.Compile(class System.Linq.Expressions.LambdaExpression)    0.79%               0.1%                
+13. BoundConstants.EmitCacheConstants(class System.Linq.Expressions.Compil    0.05%               0.05%               
+14. .ctor(class System.Reflection.AssemblyName,value class System.Reflecti    0.05%               0.05%               
+15. DynamicMethod.CreateDelegate(class System.Type,class System.Object)       0.05%               0.05%               
+16. __Canon].GetHashCode(!0)                                                  0.05%               0.05%               
+17. PropertyPathResolver+<>c.<GetResolved>b__8_0(class System.Type)           0.05%               0.05%               
+18. MethodBaseInvoker.InvokeWithFewArgs(class System.Object,value class Sy    0.53%               0.05%               
+19. Int32].TryInsert(!0,!1,value class System.Collections.Generic.Insertio    0.05%               0.05%               
+20. __Canon].TryGetValue(!0,!1&)                                              0.05%               0.05%               

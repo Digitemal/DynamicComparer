@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>ComparisonBenchmarks-20261202-065328</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.2, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+Intel Core i7-9850H CPU 2.60GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.115
+  [Host]   : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.15 (10.0.1526.53008), X64 RyuJIT AVX2
+</code></pre>
+<pre><code>Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                </th><th>Mean  </th><th>Error </th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Code Size</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>Handwritten</td><td>6.150 ns</td><td>7.610 ns</td><td>0.4171 ns</td><td>1.00</td><td>0.08</td><td>-</td><td>168 B</td><td>-</td><td>NA</td>
+</tr><tr><td>ComparerCreate</td><td>7.129 ns</td><td>3.398 ns</td><td>0.1863 ns</td><td>1.16</td><td>0.08</td><td>-</td><td>260 B</td><td>-</td><td>NA</td>
+</tr><tr><td>TypedComparer</td><td>8.566 ns</td><td>2.057 ns</td><td>0.1127 ns</td><td>1.40</td><td>0.09</td><td>-</td><td>1,041 B</td><td>-</td><td>NA</td>
+</tr><tr><td>LegacyArrayDispatch</td><td>9.760 ns</td><td>8.199 ns</td><td>0.4494 ns</td><td>1.59</td><td>0.12</td><td>-</td><td>694 B</td><td>-</td><td>NA</td>
+</tr><tr><td>DynamicComparer</td><td>14.487 ns</td><td>9.548 ns</td><td>0.5234 ns</td><td>2.36</td><td>0.16</td><td>-</td><td>309 B</td><td>-</td><td>NA</td>
+</tr><tr><td>NaiveReflection</td><td>38.590 ns</td><td>60.693 ns</td><td>3.3268 ns</td><td>6.29</td><td>0.61</td><td>0.0076</td><td>5,213 B</td><td>48 B</td><td>NA</td>
+</tr><tr><td>TypedConstruction</td><td>43.017 ns</td><td>12.808 ns</td><td>0.7021 ns</td><td>7.02</td><td>0.44</td><td>0.0306</td><td>947 B</td><td>192 B</td><td>NA</td>
+</tr><tr><td>TypedCompositeConstruction</td><td>90.538 ns</td><td>21.108 ns</td><td>1.1570 ns</td><td>14.77</td><td>0.91</td><td>0.0701</td><td>1,385 B</td><td>440 B</td><td>NA</td>
+</tr><tr><td>WarmDynamicConstruction</td><td>1,095.968 ns</td><td>172.925 ns</td><td>9.4786 ns</td><td>178.77</td><td>10.97</td><td>0.0763</td><td>28,195 B</td><td>488 B</td><td>NA</td>
+</tr><tr><td>DynamicCompositeConstruction</td><td>2,231.134 ns</td><td>1,034.632 ns</td><td>56.7117 ns</td><td>363.93</td><td>23.56</td><td>0.1640</td><td>28,233 B</td><td>1032 B</td><td>NA</td>
+</tr><tr><td>ComparerCreateConstruction</td><td>9.253 ns</td><td>3.309 ns</td><td>0.1814 ns</td><td>1.51</td><td>0.10</td><td>0.0038</td><td>213 B</td><td>24 B</td><td>NA</td>
+</tr><tr><td>HandwrittenConstruction</td><td>7.067 ns</td><td>4.479 ns</td><td>0.2455 ns</td><td>1.15</td><td>0.08</td><td>0.0038</td><td>22 B</td><td>24 B</td><td>NA</td>
+</tr></tbody></table>
+</body>
+</html>
