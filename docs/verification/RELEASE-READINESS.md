@@ -2,25 +2,26 @@
 
 ## Local implementation and artifacts
 
-**READY:** M00–M07 locally actionable acceptance passed, including 40 xUnit tests, all three core target builds, API baseline validation, actual AOT/trimming execution, complete benchmark matrix, package checks, and independent package consumers.
+**READY:** M00–M07 locally actionable acceptance passed, including 40 xUnit tests, the three core target builds, API baseline validation, actual AOT/trimming execution, performance matrix, package checks, and independent package consumers. The public API baseline remains 41 entries and the core package has zero third-party runtime dependencies.
 
-**VERIFIED:**
+The local development package artifacts are retained under `artifacts/packages-final/`. They were not used for publication.
 
-- `artifacts/packages-final/Digitemal.DynamicComparer.0.1.0-alpha.1.nupkg`
-- `artifacts/packages-final/Digitemal.DynamicComparer.0.1.0-alpha.1.snupkg`
-- `artifacts/packages-final/SHA256SUMS`
-- `artifacts/packages-final/build-metadata.txt`
+## Main branch and hosted acceptance
 
-The package ID/version, framework assets, README/license, dependency groups, Source Link records, embedded-source records, and three portable PDBs were checked. The package was consumed independently on net10.0, actual .NET 8.0.34, and the netstandard2.0 asset under .NET 10. It has zero third-party runtime dependencies. API baseline remains 41 entries.
+**VERIFIED:** PR [#1](https://github.com/Digitemal/DynamicComparer/pull/1) merged to `main` at `0cba9bceb0332fa943d31809c2a0394e1a3e474f`. [PR CI run 46817867999](https://github.com/Digitemal/DynamicComparer/actions/runs/46817867999) and [main CI run 46818198144](https://github.com/Digitemal/DynamicComparer/actions/runs/46818198144) passed Linux, Windows, macOS, and AOT jobs. Authenticated artifacts for main CI were downloaded and inspected. Each platform's TRX reports 40 passed, 0 failed, 0 skipped.
 
-Local Source Link metadata maps to base commit `0fb41b0455422661340fb1b976ec73b5ffe78d21`; current source changes are uncommitted. Remote resolution of the final source is not claimed.
+The main-run Ubuntu `.nupkg` is 46,939 bytes, SHA-256 `36d319697f8e100585893ca5d412fb2acfd194f6f82db4666f6a0ba28ccb5275`. The `.snupkg` is 31,904 bytes, SHA-256 `2cbdf08915f9e4023cd1f0b07ada5778678e3efd457bcf1469e27175ce51d889`. Package and symbol validators passed. All three PDBs map Source Link to `0cba9bceb0332fa943d31809c2a0394e1a3e474f`; mapped `DynamicComparer.cs` was fetched from that commit and byte-compared successfully.
 
-## Hosted CI
+## Public release status
 
-**VERIFIED:** [CI run 46814518959](https://github.com/Digitemal/DynamicComparer/actions/runs/46814518959) passed on `develop` commit `40f9730466defb10666da4d87d4a68a11462687e`. Linux, Windows, and macOS verify jobs and Linux AOT/trimming job passed. This run includes the corrected `setup-dotnet` pin in the release job. A mapped Source Link source file from the earlier accepted committed source was fetched and byte-compared. See `HOSTED-CI-ACCEPTANCE.md` for job artifact digests, configured runtimes, and the log-download limitation.
+**AWAITING OWNER CONFIGURATION:** no tag, NuGet.org publication, GitHub Packages publication, or GitHub Release was created. Authenticated repository settings show:
 
-## External publishing
+- `NUGET_USER` is set to `Digitemal`; the owner must confirm this is the exact NuGet username registered for Trusted Publishing.
+- The `release` GitHub environment exists but has no protection rules or deployment branch policy. Configure required human reviewers and allowed release branches before tagging.
+- The NuGet Trusted Publishing account policy is not inspectable through the GitHub API. The owner must confirm it is configured for owner `Digitemal`, repository `DynamicComparer`, workflow `release.yml`, environment `release`, and permission to publish this package/version. A successful OIDC login has not been attempted.
+- GitHub Packages API reports the package does not exist yet. Confirm organization policy permits package creation/version publishing and decide package visibility/repository permissions.
+- The repository has no branch protection or repository-level rulesets visible. No review approval was configured as required for PR #1; the PR was merged after all its CI checks passed.
 
-**BLOCKED BEFORE PUBLIC RELEASE:** no PR, merge, tag, package publication, or GitHub Release was created. `develop` is at `40f9730466defb10666da4d87d4a68a11462687e`; `main` remains at `0fb41b0455422661340fb1b976ec73b5ffe78d21`. Git SSH access is available, but GitHub CLI/API authentication is not (`gh` is absent; the branch-protection API returned HTTP 401), so this environment cannot create or inspect the required PR, approvals, protected environment, or account-level publishing policy. The owner/admin must provide authorized GitHub web/API access, confirm required branch reviews, configure NuGet Trusted Publishing for `.github/workflows/release.yml`, protect the `release` environment, set `NUGET_USER`, and confirm GitHub Packages permissions and intended visibility. Only after merge to `main` and successful CI on the merge commit can the authorized tag be created. See `docs/publishing/` for exact setup/recovery instructions. Anonymous NuGet exact-version lookup returned 404 and GitHub Packages returned 401; neither establishes authenticated ownership or availability.
+NuGet.org exact-version lookup returned HTTP 404. GitHub Packages returned package not found to the authenticated organization package API and HTTP 401 from its public NuGet feed before publication. GitHub release lookup for `v0.1.0-alpha.1` returned 404; no tag exists. These are pre-publication findings, not evidence of successful registry publication.
 
-Implementation and corrective commits were pushed to `develop`; `origin` is `git@github.com:Digitemal/DynamicComparer.git`. No tag, package publication, or GitHub Release was created. This document update must itself pass hosted CI before its resulting develop revision is considered verified.
+After the owner confirms and configures the items above, re-run release preflight, verify `main`, create the authorized annotated tag `v0.1.0-alpha.1`, and monitor `.github/workflows/release.yml`. See `docs/publishing/RELEASE-PROCEDURE.md` and `RELEASE-RECOVERY.md`.
