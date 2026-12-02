@@ -37,3 +37,9 @@
 - Local `.nupkg`, `.snupkg`, SHA256SUMS, and build metadata are in `artifacts/packages-final/`; exact hashes are in `EXECUTION-RECORD.md`.
 
 No package publication, GitHub Release, tag, commit, push, or remote setting change was made. Hosted CI, committed-source Source Link availability, NuGet Trusted Publishing policy, protected environment settings, and registry availability remain separate pending categories.
+
+## First public release completion (2026-12-02)
+
+Recovery workflow [46826451084](https://github.com/Digitemal/DynamicComparer/actions/runs/46826451084) passed all jobs and completed the first public prerelease. The immutable source tag is `v0.1.0-alpha.1` at `f19bb1622c6d6ca10f567b97082b3863da882133`. NuGet.org and GitHub Packages already contained the version; each recovery job verified payload identity against original run `46821128603` before skipping duplicate upload. The GitHub release job attached the original package, symbol package, checksum manifest and build metadata.
+
+Registry and release links: [NuGet.org](https://www.nuget.org/packages/Digitemal.DynamicComparer/0.1.0-alpha.1), [GitHub Packages](https://github.com/Digitemal/DynamicComparer/pkgs/nuget/Digitemal.DynamicComparer), [GitHub prerelease](https://github.com/Digitemal/DynamicComparer/releases/tag/v0.1.0-alpha.1). Independent NuGet consumers and documented examples passed on .NET 8.0.34 and .NET 10.0.15. NuGet symbol upload was accepted and PDB contents validated; separate symbol-server retrieval remains unverified because the endpoint returned HTTP 403.
